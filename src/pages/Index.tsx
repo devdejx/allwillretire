@@ -14,7 +14,6 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Music, ShoppingBag } from 'lucide-react';
 import Glitter from '@/components/Glitter';
 import { formatCurrency, formatNumber, getMarketCap } from '@/utils/marketData';
-
 const Index = () => {
   const heroRef = useRef<HTMLDivElement>(null);
   const aboutRef = useRef<HTMLDivElement>(null);
@@ -35,7 +34,6 @@ const Index = () => {
     marketCap: '$1.8B+'
   });
   const [isLoading, setIsLoading] = useState(true);
-
   useEffect(() => {
     if (scrollLocked) {
       document.body.style.overflow = 'hidden';
@@ -85,12 +83,10 @@ const Index = () => {
       });
     };
     window.addEventListener('scroll', handleScroll);
-    
     const fetchMarketData = async () => {
       try {
         setIsLoading(true);
         const formattedMarketCap = await getMarketCap();
-        
         setMarketData({
           marketCap: formattedMarketCap
         });
@@ -100,10 +96,8 @@ const Index = () => {
         setIsLoading(false);
       }
     };
-    
     fetchMarketData();
     const refreshInterval = setInterval(fetchMarketData, 300000);
-    
     const animateHeading = () => {
       if (financialRef.current && secureRef.current && futureRef.current) {
         const time = Date.now() / 1000;
@@ -113,15 +107,12 @@ const Index = () => {
       }
       requestAnimationFrame(animateHeading);
     };
-    
     const animationId = requestAnimationFrame(animateHeading);
-    
     const imagesToPreload = ['/lovable-uploads/31c0fdc7-f525-4410-b81b-0faed111eeed.png', '/lovable-uploads/4f24766a-a232-41b2-8cb0-5504af1e57e4.png', '/lovable-uploads/c41d9d7a-72c7-4323-9246-02b391542c98.png', '/lovable-uploads/b06265ed-2736-47a3-81ca-e7555cf0baa4.png'];
     imagesToPreload.forEach(src => {
       const img = new Image();
       img.src = src;
     });
-    
     return () => {
       document.querySelectorAll('.reveal').forEach(el => {
         observer.unobserve(el);
@@ -145,11 +136,9 @@ const Index = () => {
       return `$${Math.round(value).toLocaleString()}+`;
     }
   };
-  
   const formatNumber = (value: number): string => {
     return Math.round(value).toLocaleString();
   };
-  
   const handleLearnMoreClick = () => {
     if (audioRef.current && !isPlaying) {
       if (audioRef.current.src === '') {
@@ -186,7 +175,6 @@ const Index = () => {
       setShowGlitter(true);
     }
   };
-  
   return <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <Navbar />
       
@@ -299,7 +287,7 @@ const Index = () => {
           
           <div className="w-full">
             <AspectRatio ratio={16 / 9} className="w-full">
-              <OptimizedImage src="/lovable-uploads/4f24766a-a232-41b2-8cb0-5504af1e57e4.png" alt="All Will Retire Community" className="w-full h-full object-cover" priority={true} blur={false} />
+              <OptimizedImage alt="All Will Retire Community" className="w-full h-full object-cover" priority={true} blur={false} src="/lovable-uploads/37261a75-a469-4abf-bc89-8318a32e5b45.jpg" />
             </AspectRatio>
           </div>
           
@@ -346,5 +334,4 @@ const Index = () => {
       <Footer />
     </div>;
 };
-
 export default Index;
